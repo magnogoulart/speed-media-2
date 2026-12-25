@@ -1,0 +1,53 @@
+/* Speed: tudo aqui so vale quando a opcao correspondente esta ligada (classe no <html>). */
+
+/* ---------- Ocultar Shorts ---------- */
+html.spd-shorts ytd-reel-shelf-renderer,
+html.spd-shorts ytd-rich-shelf-renderer[is-shorts],
+html.spd-shorts ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html.spd-shorts grid-shelf-view-model:has(ytm-shorts-lockup-view-model),
+html.spd-shorts ytm-shorts-lockup-view-model,
+html.spd-shorts ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+html.spd-shorts ytd-video-renderer:has(a[href^="/shorts/"]),
+html.spd-shorts ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+html.spd-shorts ytd-compact-video-renderer:has(a[href^="/shorts/"]),
+html.spd-shorts ytd-guide-entry-renderer:has(a[href^="/shorts"]),
+html.spd-shorts ytd-mini-guide-entry-renderer:has(a[href^="/shorts"]),
+html.spd-shorts yt-tab-shape[tab-title="Shorts"] {
+  display: none !important;
+}
+
+/* ---------- Ocultar chat ao vivo ---------- */
+html.spd-chat ytd-live-chat-frame,
+html.spd-chat #chat-container {
+  display: none !important;
+}
+
+/* ---------- Ocultar cartoes e telas finais sobre o video ---------- */
+html.spd-endcards .ytp-ce-element,
+html.spd-endcards .ytp-cards-teaser,
+html.spd-endcards .ytp-endscreen-content,
+html.spd-endcards .iv-branding {
+  display: none !important;
+}
+
+/* ---------- Janela inteira: player ocupa a aba toda nas paginas de video,
+   mantendo o topo do YouTube (logo, busca, menu) visivel ---------- */
+html.spd-fill.spd-watch ytd-watch-flexy[theater] #full-bleed-container,
+html.spd-fill.spd-watch ytd-watch-flexy[full-bleed-player] #full-bleed-container {
+  height: calc(100vh - var(--ytd-masthead-height, 56px)) !important;
+  max-height: calc(100vh - var(--ytd-masthead-height, 56px)) !important;
+  min-height: calc(100vh - var(--ytd-masthead-height, 56px)) !important;
+}
+
+/* ---------- Sem distracoes ---------- */
+html.spd-nofeed ytd-browse[page-subtype="home"] ytd-rich-grid-renderer,
+html.spd-nofeed ytd-browse[page-subtype="home"] #chips-wrapper {
+  display: none !important;
+}
+html.spd-norelated ytd-watch-flexy #related {
+  display: none !important;
+}
+html.spd-nocomments ytd-comments#comments,
+html.spd-nocomments ytd-watch-flexy #comments {
+  display: none !important;
+}

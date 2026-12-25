@@ -1,0 +1,46 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build packages
+        run: |
+          pip install pillow
+          python build.py
+
+      - name: Lint the Firefox package (Mozilla addons-linter)
+        run: npx --yes addons-linter@latest dist/speed-media-2-firefox.zip
+
+      - name: Check that the tag matches the manifest version
+        if: github.event_name == 'release'
+        run: |
+          V=$(python -c "import json;print(json.load(open('dist/speed-media-2/manifest.json'))['version'])")
+          test "${{ github.event.release.tag_name }}" = "v$V" || { echo "Tag ${{ github.event.release.tag_name }} does not match manifest version $V"; exit 1; }
+
+      - name: Attach packages to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/*.zip --clobber
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: speed-media-2-packages
+          path: dist/*.zip

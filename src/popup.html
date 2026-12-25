@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><link rel="stylesheet" href="fx.css"><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <header><b>Speed Media 2</b><span id="cur">1x</span></header>
+
+  <div class="tabs fx-seg" id="tabs">
+    <button data-v="speed">Velocidade</button><button data-v="opts">YouTube</button><button data-v="channels">Canais</button>
+  </div>
+
+  <section id="p-speed" class="pane">
+    <div class="ctx" id="ctx">YouTube (padrão)</div>
+    <div class="grid" id="grid"></div>
+    <label class="fine"><span>Ajuste fino</span>
+      <input type="range" id="fine" min="0.25" max="4" step="0.05"></label>
+    <div class="chan" id="chan" hidden>
+      <div class="chan-name"><small>Canal</small><b id="chanName"></b></div>
+      <button id="chanSave" class="primary"></button>
+      <button id="chanForget" class="ghost fx-hold" data-hold-ms="650">Esquecer este canal</button>
+    </div>
+  </section>
+
+  <section id="p-opts" class="pane" hidden>
+    <label class="row col"><span>Ao abrir um vídeo</span>
+      <select id="openMode">
+        <option value="normal">Normal</option>
+        <option value="theater">Modo teatro</option>
+        <option value="fill">Janela inteira, com o topo do YouTube</option>
+        <option value="fullscreen">Tela cheia no 1º clique no vídeo</option>
+      </select></label>
+    <label class="row"><span>Velocidade padrão do YouTube Music</span>
+      <select id="musicRate"></select></label>
+    <h4>Ajustes</h4>
+    <label class="row"><span>Ocultar Shorts<small>e abrir links de Shorts no player normal</small></span><span class="sw"><input type="checkbox" data-k="shorts"><i></i></span></label>
+    <label class="row"><span>Transmissão ao vivo em 1x<small>não aplica a velocidade salva nas lives</small></span><span class="sw"><input type="checkbox" data-k="liveNormal"><i></i></span></label>
+    <label class="row"><span>Ocultar chat ao vivo</span><span class="sw"><input type="checkbox" data-k="chat"><i></i></span></label>
+    <label class="row"><span>Ocultar cartões e telas finais</span><span class="sw"><input type="checkbox" data-k="endcards"><i></i></span></label>
+    <label class="row"><span>Não tocar em aba aberta em segundo plano<small>playlists seguem normais</small></span><span class="sw"><input type="checkbox" data-k="bgHold"><i></i></span></label>
+    <label class="row"><span>Responder "Ainda está assistindo?"</span><span class="sw"><input type="checkbox" data-k="stillThere"><i></i></span></label>
+    <h4>Sem distrações</h4>
+    <label class="row"><span>Ocultar recomendações da página inicial</span><span class="sw"><input type="checkbox" data-k="noFeed"><i></i></span></label>
+    <label class="row"><span>Ocultar vídeos recomendados ao lado</span><span class="sw"><input type="checkbox" data-k="noRelated"><i></i></span></label>
+    <label class="row"><span>Ocultar comentários</span><span class="sw"><input type="checkbox" data-k="noComments"><i></i></span></label>
+  </section>
+
+  <section id="p-channels" class="pane" hidden>
+    <p class="note">Canais com velocidade própria. Para salvar um, abra um vídeo do canal e use a aba Velocidade.</p>
+    <ul class="list" id="chanList"></ul>
+  </section>
+
+  <footer>
+    <kbd>Alt</kbd>+<kbd>.</kbd> / <kbd>,</kbd> muda · com <kbd>Shift</kbd> ±0,1x · <kbd>Alt</kbd>+<kbd>0</kbd> 1x ↔ última<br>
+    segurar <kbd>Alt</kbd>+<kbd>B</kbd> dobra · <kbd>Alt</kbd>+<kbd>P</kbd> janela flutuante · <kbd>Alt</kbd>+<kbd>L</kbd> repetir
+  </footer>
+  <script src="fx.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
